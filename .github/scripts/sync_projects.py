@@ -11,11 +11,6 @@ from urllib.request import Request, urlopen
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJECTS_PATH = os.path.join(ROOT, "site", "projects.html")
 OWNER = os.environ.get("GITHUB_OWNER", "chadhage")
-EXCLUDED_REPOS = {
-    name.strip().lower()
-    for name in os.environ.get("EXCLUDED_REPOS", "deming").split(",")
-    if name.strip()
-}
 
 
 def github_get(path):
@@ -46,12 +41,10 @@ def list_public_repositories():
             break
 
         for repository in page_repositories:
-            name = repository["name"].lower()
             if (
                 repository.get("owner", {}).get("login", "").lower() == OWNER.lower()
-                and not repository.get("fork")
-                and repository.get("visibility", "public") != "private"
-                and name not in EXCLUDED_REPOS
+                and repository.get("visibility", "public") == "public"
+                and not repository.get("private")
             ):
                 repositories.append(repository)
 

@@ -34,7 +34,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_OWNER: chadhage
-          EXCLUDED_REPOS: deming
         run: python .github/scripts/sync_projects.py
 
       - name: Commit project changes

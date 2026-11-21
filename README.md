@@ -36,14 +36,14 @@
 
 ## Projects gallery
 
-The [projects page](./site/projects.html) includes public repositories owned
-by [chadhage](https://github.com/chadhage?tab=repositories), including early-stage
-placeholders, with Deming intentionally excluded. It is a static gallery that
+The [projects page](./site/projects.html) includes all public repositories owned
+by [chadhage](https://github.com/chadhage?tab=repositories), including forks and
+early-stage placeholders. It is a static gallery that
 works when opened directly as a local file, without a GitHub API request. When
 refreshing the gallery, compare it with the complete public repository list,
-preserving this exclusion while adding, removing, or renaming cards as needed.
+adding, removing, or renaming cards as needed.
 Include a GitHub Pages link only when the repository has a published site, using
-its current published URL. Keep the cards ordered oldest to newest by repository
+its current published URL. Keep the cards ordered newest to oldest by repository
 creation date; the projects page also provides alphabetical and both chronological
 sort directions.
 
@@ -54,8 +54,8 @@ the projects gallery from public repositories owned by `chadhage` every six hour
 on manual dispatch, on repository push, and when a `repository-created` or
 `sync-projects` repository-dispatch event is received. Existing custom card titles
 and descriptions are preserved; newly discovered repositories receive a generated
-title and description fallback. Private repositories, forks, and names listed in
-`EXCLUDED_REPOS` are omitted.
+title and description fallback. All public repositories owned by `chadhage` are
+included, including forks; private repositories are omitted.
 
 ## Resume photo
 
